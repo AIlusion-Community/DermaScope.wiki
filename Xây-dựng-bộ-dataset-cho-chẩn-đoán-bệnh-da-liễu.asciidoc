@@ -1,4 +1,5 @@
-# Kích thước dataset cho ứng dụng chẩn đoán bệnh multimodal
+# I. Kích thước dataset cho ứng dụng chẩn đoán bệnh multimodal
+
 Không có một con số kích thước dataset cố định cho tất cả các ứng dụng chẩn đoán bệnh multimodal, vì điều này phụ thuộc vào nhiều yếu tố như:
 
 * *Độ phức tạp của mô hình*: Multimodal AI thường tích hợp nhiều loại dữ liệu (ví dụ: hình ảnh y tế như X-quang/MRI, dữ liệu văn bản như báo cáo lâm sàng, dữ liệu thời gian thực như tín hiệu ECG, hoặc dữ liệu di truyền). Các mô hình phức tạp hơn cần dataset lớn hơn để tránh overfitting và đảm bảo khả năng tổng quát hóa.
@@ -10,6 +11,7 @@ Giai đoạn phát triển: Đối với prototype hoặc nghiên cứu ban đ�
 Dựa trên các nghiên cứu và thực tiễn trong AI y tế:
 
 * *Kích thước khuyến nghị chung*: Để training AI multimodal hiệu quả, dataset thường cần từ hàng trăm nghìn đến hàng triệu mẫu. Ví dụ, các nghiên cứu cho thấy kích thước lý tưởng nằm trong khoảng này để đạt hiệu suất tốt trong hầu hết các trường hợp.
+
 * *Ví dụ dataset thực tế*:
 
 ** *MedTrinity-25M*: Một dataset multimodal lớn với hơn 25 triệu hình ảnh, bao gồm 10 loại modality (như CT, MRI, X-quang) và hơn 65 bệnh lý, được sử dụng cho chẩn đoán đa dạng.
@@ -19,11 +21,11 @@ Dựa trên các nghiên cứu và thực tiễn trong AI y tế:
 
 Nếu dataset của bạn tập trung vào một bệnh cụ thể (ví dụ: chẩn đoán ung thư da multimodal với hình ảnh da và dữ liệu lâm sàng), có thể bắt đầu với 5.000-10.000 mẫu cho mỗi lớp, nhưng cần mở rộng để đạt độ tin cậy cao. Luôn đảm bảo dataset đa dạng về dân số (tuổi, giới tính, chủng tộc) để tránh bias. Nếu cần, tham khảo các nguồn mở như MIMIC-CXR (hàng trăm nghìn X-quang với báo cáo) hoặc UK Biobank (500.000 bệnh nhân với dữ liệu multimodal) để bổ sung.
 
-# Kích thước dataset cho ứng dụng chẩn đoán bệnh da liễu multimodal
+# II. Kích thước dataset cho ứng dụng chẩn đoán bệnh da liễu multimodal
 
 Không có một quy mô dataset cố định cho tất cả các trường hợp, vì điều này phụ thuộc vào độ phức tạp của mô hình, số lượng classes (ở đây là 49 classes: 16 bệnh infectious và 33 non-infectious), loại dữ liệu multimodal (ví dụ: hình ảnh da lâm sàng/dermoscopy, báo cáo văn bản, dữ liệu bệnh nhân như triệu chứng hoặc lịch sử), kỹ thuật training (như transfer learning hoặc data augmentation), và yêu cầu độ chính xác (thường >90% trong y tế để tránh false positives/negatives). Tuy nhiên, dựa trên các nghiên cứu và dataset thực tế trong AI da liễu, tôi sẽ đưa ra khuyến nghị cụ thể.
 
-## Khuyến nghị chung về quy mô
+## 1. Khuyến nghị chung về quy mô
 
 * *Tối thiểu để bắt đầu (prototype hoặc nghiên cứu ban đầu)*: Ít nhất 100-500 mẫu cho mỗi class để tránh overfitting và đảm bảo mô hình học được các đặc trưng cơ bản. Với 49 classes, điều này tương đương 4.900-24.500 mẫu tổng. Tuy nhiên, với multimodal, bạn cần thêm dữ liệu text hoặc metadata cho mỗi hình ảnh để mô hình tích hợp tốt, và nên cân bằng giữa infectious/non-infectious để tránh bias.
 * *Cho hiệu suất tốt (validation và testing)*: 1.000-5.000 mẫu per class, tức 49.000-245.000 mẫu tổng. Điều này giúp mô hình tổng quát hóa tốt hơn, đặc biệt với deep learning như CNN kết hợp LLM (ví dụ: Vision-Language Models). Sử dụng data augmentation (xoay, zoom hình ảnh) hoặc synthetic data có thể giảm nhu cầu một chút.
@@ -31,7 +33,7 @@ Không có một quy mô dataset cố định cho tất cả các trường hợ
 
 *Lý do cho quy mô lớn hơn ở da liễu*: Bệnh da thường có biến thiên cao (ánh sáng, góc chụp, loại da), và multimodal giúp kết hợp hình ảnh với text (mô tả triệu chứng) để tăng accuracy, nhưng đòi hỏi dữ liệu phong phú.
 
-## Ví dụ từ các dataset và mô hình thực tế
+## 2. Ví dụ từ các dataset và mô hình thực tế
 
 Dưới đây là một số ví dụ nổi bật từ các nghiên cứu AI da liễu multi-class/multimodal:
 
@@ -43,11 +45,11 @@ Dưới đây là một số ví dụ nổi bật từ các nghiên cứu AI da 
 
 Nếu dataset của bạn chủ yếu là hình ảnh + text (như mô tả bệnh), hãy nhắm đến ít nhất 50.000-100.000 mẫu ban đầu, sau đó mở rộng bằng cách kết hợp nguồn mở như DermNet (~23.000 hình ảnh, hàng trăm conditions), SD-198 (198 classes, ~6.500 hình ảnh), hoặc PAD-UFES-20 (20 classes, ~2.300 hình ảnh với metadata). Đảm bảo tuân thủ quy định y tế (anonymization dữ liệu) và validate trên tập test riêng (20-30% dataset).
 
-# Kích thước dataset cho mô hình CLIP-based trong chẩn đoán bệnh da liễu multimodal
+# III. Kích thước dataset cho mô hình CLIP-based trong chẩn đoán bệnh da liễu multimodal
 
 Với mô hình dựa trên CLIP (Contrastive Language-Image Pretraining), một vision-language model mạnh mẽ cho nhiệm vụ multimodal (kết hợp hình ảnh da và text như mô tả triệu chứng hoặc báo cáo lâm sàng), kích thước dataset phụ thuộc vào việc bạn sử dụng transfer learning (fine-tuning từ CLIP pre-trained) hay pretrain từ đầu. CLIP thường được pretrain trên dataset khổng lồ như LAION-400M, nên cho dermatology, bạn có thể bắt đầu với dataset nhỏ hơn nhờ zero-shot hoặc few-shot learning, nhưng để đạt độ chính xác cao với 49 classes (16 infectious + 33 non-infectious), cần dataset lớn để tránh bias và cải thiện generalization.
 
-## Khuyến nghị chung về quy mô
+## 1. Khuyến nghị chung về quy mô
 
 * *Tối thiểu cho fine-tuning (transfer learning từ CLIP pre-trained)*: 5.000-20.000 mẫu tổng (khoảng 100-400 mẫu per class). Điều này đủ cho prototype, đặc biệt nếu dùng data augmentation hoặc zero-shot capabilities của CLIP. Tuy nhiên, với multimodal, cần đảm bảo mỗi mẫu có cặp image-text để align tốt.
 * *Cho hiệu suất tốt (full-shot learning và validation)*: 50.000-200.000 mẫu tổng (1.000-4.000 per class). Quy mô này giúp mô hình học các đặc trưng da liễu phức tạp, như biến thiên màu da hoặc triệu chứng infectious/non-infectious. Các nghiên cứu cho thấy performance tăng theo quy mô dữ liệu, đặc biệt khi align với CLIP.
@@ -55,7 +57,7 @@ Với mô hình dựa trên CLIP (Contrastive Language-Image Pretraining), một
 
 *Lý do lớn hơn so với mô hình không multimodal*: CLIP cần dữ liệu phong phú để align vision-language, đặc biệt trong da liễu với variability cao (ánh sáng, góc chụp, loại da theo Fitzpatrick scale). Sử dụng self-supervised learning (như masked modeling + CLIP alignment) có thể giảm nhu cầu labeled data, nhưng vẫn cần unlabeled data lớn.
 
-## Ví dụ từ các mô hình và dataset thực tế sử dụng CLIP-based trong da liễu
+## 2. Ví dụ từ các mô hình và dataset thực tế sử dụng CLIP-based trong da liễu
 
 Dưới đây là các ví dụ nổi bật từ nghiên cứu:
 
@@ -65,7 +67,7 @@ Dưới đây là các ví dụ nổi bật từ nghiên cứu:
 
 Nếu bạn fine-tune từ CLIP open-source (như OpenAI CLIP hoặc BiomedCLIP), có thể kết hợp với dataset mở như HAM10000 (~10.000 hình ảnh, 7 classes), ISIC (~25.000, 8 classes), hoặc DermNet (~19.000, hàng trăm conditions) để bổ sung, rồi augment lên quy mô cần thiết. Đảm bảo dataset cân bằng giữa infectious/non-infectious và đa dạng demographics để giảm bias.
 
-# Hậu quả của dataset thiên lệch (class imbalance) trong ứng dụng chẩn đoán bệnh da liễu
+# IV. Hậu quả của dataset thiên lệch (class imbalance) trong ứng dụng chẩn đoán bệnh da liễu
 
 Nếu dataset của bạn bị thiên lệch nghiêm trọng, với số lượng ảnh mỗi lớp dao động từ 20 (rất ít) đến 5500 (rất nhiều), điều này sẽ gây ra nhiều vấn đề trong việc training và deployment mô hình AI, đặc biệt với mô hình CLIP-based multimodal. Class imbalance là vấn đề phổ biến trong machine learning, dẫn đến mô hình không cân bằng và hiệu suất kém. Dưới đây là các hậu quả chính, được phân loại rõ ràng:
 
@@ -87,11 +89,11 @@ Nếu dataset của bạn bị thiên lệch nghiêm trọng, với số lượn
 * *Tăng chi phí*: Cần thêm thời gian/compute để khắc phục (qua augmentation hoặc resampling), và dataset lớn hơn để cân bằng.
 * *Tổng quát hóa kém*: Mô hình kém robust với dữ liệu mới (out-of-distribution), đặc biệt trong da liễu nơi biến thiên cao (ánh sáng, góc chụp).
 
-## Ví dụ thực tế từ nghiên cứu
+## 4. Ví dụ thực tế từ nghiên cứu
 
 Trong các dataset da liễu như ISIC hoặc HAM10000, imbalance thường xảy ra (ví dụ: benign lesions nhiều hơn malignant), dẫn đến mô hình CLIP-based đạt recall chỉ 60-70% cho lớp hiếm. Một nghiên cứu cho thấy imbalance tỷ lệ 1:100 (gần giống trường hợp của bạn) làm giảm F1-score trung bình 20-30%, và cần oversampling để cải thiện.
 
-## Cách khắc phục
+## 5. Cách khắc phục
 
 Để tránh các vấn đề trên, bạn có thể:
 
@@ -101,7 +103,7 @@ Trong các dataset da liễu như ISIC hoặc HAM10000, imbalance thường xả
 * *Advanced techniques*: Sử dụng focal loss hoặc ensemble models; với CLIP, fine-tune với balanced batches.
 * *Thu thập thêm dữ liệu*: Tập trung vào lớp hiếm từ nguồn mở như DermNet hoặc hợp tác bệnh viện.
 
-## Cách xử lý các lớp bệnh có ít dữ liệu ảnh trong dataset da liễu
+## 6. Cách xử lý các lớp bệnh có ít dữ liệu ảnh trong dataset da liễu
 
 Dựa trên phân bố bạn cung cấp (Cellulitis: 30 ảnh, Impetigo: 20 ảnh, Sarampion/Measles: 43 ảnh, Exanthems and Drug Eruptions: 20 ảnh, Urticaria: 3 ảnh), đây là imbalance nghiêm trọng, có thể dẫn đến mô hình CLIP-based thiên vị lớp đa số, accuracy thấp cho lớp thiểu số, và rủi ro y tế như bỏ sót bệnh infectious (như Impetigo hoặc Cellulitis) hoặc non-infectious (như Urticaria). Dưới đây là các hậu quả cụ thể và giải pháp chi tiết.
 
@@ -114,30 +116,28 @@ Dựa trên phân bố bạn cung cấp (Cellulitis: 30 ảnh, Impetigo: 20 ản
 
 Tổng thể: Với CLIP-based, alignment image-text kém cho lớp ít, giảm zero-shot performance. Bias có thể lan sang demographics nếu ảnh ít đa dạng.
 
-## Giải pháp khắc phục imbalance
+### Giải pháp khắc phục imbalance
 
 Để cân bằng, kết hợp kỹ thuật machine learning và bổ sung dữ liệu. Bắt đầu với dataset hiện tại, mở rộng dần.
 
-### Kỹ thuật resampling và augmentation (không cần dữ liệu mới):
+* Kỹ thuật resampling và augmentation (không cần dữ liệu mới):
 
-* *Oversampling lớp thiểu số*: Sử dụng SMOTE (Synthetic Minority Over-sampling Technique) hoặc ADASYN để tạo dữ liệu synthetic từ ảnh hiện có. Với Urticaria (3 ảnh), augmentation có thể tăng lên 100-500 mẫu bằng cách áp dụng biến đổi (xoay 0-360°, flip, điều chỉnh sáng/màu, crop, add noise). Trong PyTorch (phù hợp CLIP), dùng transforms từ torchvision.
-* *Undersampling lớp đa số*: Giảm ảnh lớp có 5500 xuống ~1000 để cân bằng, nhưng tránh nếu dataset tổng nhỏ.
-* *Class weighting in loss*: Trong training CLIP, áp weight cao hơn cho lớp ít (e.g., weight = 1 / số ảnh). Ví dụ: Urticaria weight cao gấp 1000 lần lớp đa số.
-* *Data augmentation chuyên cho da liễu*: Sử dụng GANs (như StyleGAN) hoặc diffusion models để tạo ảnh realistic. Công cụ mở: Albumentations library cho augmentation y tế.
+** *Oversampling lớp thiểu số*: Sử dụng SMOTE (Synthetic Minority Over-sampling Technique) hoặc ADASYN để tạo dữ liệu synthetic từ ảnh hiện có. Với Urticaria (3 ảnh), augmentation có thể tăng lên 100-500 mẫu bằng cách áp dụng biến đổi (xoay 0-360°, flip, điều chỉnh sáng/màu, crop, add noise). Trong PyTorch (phù hợp CLIP), dùng transforms từ torchvision.
+** *Undersampling lớp đa số*: Giảm ảnh lớp có 5500 xuống ~1000 để cân bằng, nhưng tránh nếu dataset tổng nhỏ.
+** *Class weighting in loss*: Trong training CLIP, áp weight cao hơn cho lớp ít (e.g., weight = 1 / số ảnh). Ví dụ: Urticaria weight cao gấp 1000 lần lớp đa số.
+** *Data augmentation chuyên cho da liễu*: Sử dụng GANs (như StyleGAN) hoặc diffusion models để tạo ảnh realistic. Công cụ mở: Albumentations library cho augmentation y tế.
 *Lợi ích cho CLIP*: Augmentation giúp align tốt hơn với text descriptions (e.g., "red hives on skin" cho Urticaria).
 
-### Bổ sung dữ liệu từ nguồn mở (open datasets và repositories):
+* *Bổ sung dữ liệu từ nguồn mở (open datasets và repositories)*: Dựa trên nghiên cứu, dưới đây là các nguồn miễn phí hoặc open-source có hình ảnh cho các bệnh này. Tôi ưu tiên nguồn có diversity (skin tones) để giảm bias. Lưu ý: Luôn kiểm tra license (thường non-commercial, cần attribution); anonymize nếu dùng cho multimodal.
 
-Dựa trên nghiên cứu, dưới đây là các nguồn miễn phí hoặc open-source có hình ảnh cho các bệnh này. Tôi ưu tiên nguồn có diversity (skin tones) để giảm bias. Lưu ý: Luôn kiểm tra license (thường non-commercial, cần attribution); anonymize nếu dùng cho multimodal.
+** *SCIN Dataset (Skin Condition Image Network từ Google Research)*: Hơn 10.000 ảnh cho allergic, inflammatory, infectious conditions (bao gồm potential Impetigo, Cellulitis, Urticaria – vì focus infectious/inflammatory/allergic). Đa dạng skin tones (Fitzpatrick 3-6 cao), với labels từ dermatologists. Phù hợp bổ sung cho tất cả lớp ít của bạn, đặc biệt Urticaria và Exanthems. Access miễn phí tại GitHub: https://github.com/google-research-datasets/scin. Bắt đầu với 100-500 ảnh per bệnh bằng cách filter theo condition.
+** *AOCD Dermatologic Disease Database (American Osteopathic College of Dermatology)*: Có photos/videos cho Cellulitis, Impetigo, Measles, Drug Eruptions, Urticaria (mỗi entry có ít nhất 1- vài ảnh). Phù hợp bổ sung nhỏ lẻ, đặc biệt Measles và Drug Eruptions. Access tại https://www.aocd.org/?page=DiseaseDatabaseHome (click term để xem). Usage: Free cho research, nhưng cần permission nếu publish.
+** *University of Iowa Clinical Skin Disease Image Index*: Có 1 ảnh cho Cellulitis, 2 cho Impetigo, 1 cho Exanthems, 1 cho Drug Eruptions (Fixed Drug Eruption), 2 cho Urticaria. Không có Measles. Tuy ít, nhưng chất lượng clinical cao. Usage: Observe copyrights, permission cho non-personal use.
+** *SD-198 Dataset*: 6.584 ảnh cho 198 conditions (có thể bao gồm các bệnh của bạn, vì broad range). Kiểm tra chi tiết để filter Impetigo, Urticaria, etc. Access: Request-based, free cho research.
+** *Fitzpatrick 17K Dataset*: 16.577 ảnh cho broad skin conditions (có thể bao Exanthems, Urticaria). Đa dạng skin tones. Access qua Google Dataset Search, open-access.
+** *Các nguồn khác*: DermNet có galleries A-Z, nhưng cần search manual cho từng bệnh (e.g., Urticaria có ảnh). Kaggle Dermnet (23 classes) có thể có Impetigo/Urticaria, nhưng không chi tiết. DDI (Diverse Dermatology Images) từ Stanford: 656 ảnh diverse, nhưng focus atopic dermatitis/psoriasis, không rõ cho bệnh của bạn.
 
-* *SCIN Dataset (Skin Condition Image Network từ Google Research)*: Hơn 10.000 ảnh cho allergic, inflammatory, infectious conditions (bao gồm potential Impetigo, Cellulitis, Urticaria – vì focus infectious/inflammatory/allergic). Đa dạng skin tones (Fitzpatrick 3-6 cao), với labels từ dermatologists. Phù hợp bổ sung cho tất cả lớp ít của bạn, đặc biệt Urticaria và Exanthems. Access miễn phí tại GitHub: https://github.com/google-research-datasets/scin. Bắt đầu với 100-500 ảnh per bệnh bằng cách filter theo condition.
-* *AOCD Dermatologic Disease Database (American Osteopathic College of Dermatology)*: Có photos/videos cho Cellulitis, Impetigo, Measles, Drug Eruptions, Urticaria (mỗi entry có ít nhất 1- vài ảnh). Phù hợp bổ sung nhỏ lẻ, đặc biệt Measles và Drug Eruptions. Access tại https://www.aocd.org/?page=DiseaseDatabaseHome (click term để xem). Usage: Free cho research, nhưng cần permission nếu publish.
-* *University of Iowa Clinical Skin Disease Image Index*: Có 1 ảnh cho Cellulitis, 2 cho Impetigo, 1 cho Exanthems, 1 cho Drug Eruptions (Fixed Drug Eruption), 2 cho Urticaria. Không có Measles. Tuy ít, nhưng chất lượng clinical cao. Usage: Observe copyrights, permission cho non-personal use.
-* *SD-198 Dataset*: 6.584 ảnh cho 198 conditions (có thể bao gồm các bệnh của bạn, vì broad range). Kiểm tra chi tiết để filter Impetigo, Urticaria, etc. Access: Request-based, free cho research.
-* *Fitzpatrick 17K Dataset*: 16.577 ảnh cho broad skin conditions (có thể bao Exanthems, Urticaria). Đa dạng skin tones. Access qua Google Dataset Search, open-access.
-* *Các nguồn khác*: DermNet có galleries A-Z, nhưng cần search manual cho từng bệnh (e.g., Urticaria có ảnh). Kaggle Dermnet (23 classes) có thể có Impetigo/Urticaria, nhưng không chi tiết. DDI (Diverse Dermatology Images) từ Stanford: 656 ảnh diverse, nhưng focus atopic dermatitis/psoriasis, không rõ cho bệnh của bạn.
-
-## Các bước thực hiện cho mô hình CLIP-based:
+### Các bước thực hiện cho mô hình CLIP-based:
 
 * *Bước 1*: Augment dataset hiện tại để tăng lớp ít lên ít nhất 100-200 ảnh/class.
 * *Bước 2*: Tải về từ SCIN/AOCD để bổ sung, kết hợp multimodal bằng cách thêm text descriptions (e.g., từ Wikipedia hoặc clinical notes).
