@@ -1,43 +1,45 @@
 # Kích thước dataset cho ứng dụng chẩn đoán bệnh multimodal
 Không có một con số kích thước dataset cố định cho tất cả các ứng dụng chẩn đoán bệnh multimodal, vì điều này phụ thuộc vào nhiều yếu tố như:
 
-* Độ phức tạp của mô hình: Multimodal AI thường tích hợp nhiều loại dữ liệu (ví dụ: hình ảnh y tế như X-quang/MRI, dữ liệu văn bản như báo cáo lâm sàng, dữ liệu thời gian thực như tín hiệu ECG, hoặc dữ liệu di truyền). Các mô hình phức tạp hơn cần dataset lớn hơn để tránh overfitting và đảm bảo khả năng tổng quát hóa.
-* Số lượng lớp chẩn đoán (classes): Nếu ứng dụng chẩn đoán nhiều bệnh (ví dụ: hơn 10 loại bệnh), cần nhiều ví dụ hơn cho mỗi lớp để cân bằng dataset.
+* *Độ phức tạp của mô hình*: Multimodal AI thường tích hợp nhiều loại dữ liệu (ví dụ: hình ảnh y tế như X-quang/MRI, dữ liệu văn bản như báo cáo lâm sàng, dữ liệu thời gian thực như tín hiệu ECG, hoặc dữ liệu di truyền). Các mô hình phức tạp hơn cần dataset lớn hơn để tránh overfitting và đảm bảo khả năng tổng quát hóa.
+* *Số lượng lớp chẩn đoán (classes)*: Nếu ứng dụng chẩn đoán nhiều bệnh (ví dụ: hơn 10 loại bệnh), cần nhiều ví dụ hơn cho mỗi lớp để cân bằng dataset.
 * Yêu cầu độ chính xác và an toàn: Trong y tế, dataset cần đủ lớn để đạt độ chính xác cao (thường >90-95%), tránh bias, và tuân thủ quy định như HIPAA hoặc GDPR. Sample size nhỏ có thể dẫn đến các tuyên bố phóng đại về hiệu suất mô hình.
-* Kỹ thuật hỗ trợ: Sử dụng transfer learning (từ mô hình pre-trained như CLIP hoặc BioBERT), data augmentation (tạo dữ liệu nhân tạo), hoặc federated learning có thể giảm nhu cầu dataset lớn, cho phép bắt đầu với dataset nhỏ hơn.
+* *Kỹ thuật hỗ trợ*: Sử dụng transfer learning (từ mô hình pre-trained như CLIP hoặc BioBERT), data augmentation (tạo dữ liệu nhân tạo), hoặc federated learning có thể giảm nhu cầu dataset lớn, cho phép bắt đầu với dataset nhỏ hơn.
 Giai đoạn phát triển: Đối với prototype hoặc nghiên cứu ban đầu, dataset vài nghìn mẫu có thể đủ; nhưng cho ứng dụng thực tế (deployment), cần lớn hơn để validation và testing.
 
 Dựa trên các nghiên cứu và thực tiễn trong AI y tế:
 
-* Kích thước khuyến nghị chung: Để training AI multimodal hiệu quả, dataset thường cần từ hàng trăm nghìn đến hàng triệu mẫu. Ví dụ, các nghiên cứu cho thấy kích thước lý tưởng nằm trong khoảng này để đạt hiệu suất tốt trong hầu hết các trường hợp.
-* Ví dụ dataset thực tế:
+* *Kích thước khuyến nghị chung*: Để training AI multimodal hiệu quả, dataset thường cần từ hàng trăm nghìn đến hàng triệu mẫu. Ví dụ, các nghiên cứu cho thấy kích thước lý tưởng nằm trong khoảng này để đạt hiệu suất tốt trong hầu hết các trường hợp.
+* *Ví dụ dataset thực tế*:
 
-** MedTrinity-25M: Một dataset multimodal lớn với hơn 25 triệu hình ảnh, bao gồm 10 loại modality (như CT, MRI, X-quang) và hơn 65 bệnh lý, được sử dụng cho chẩn đoán đa dạng.
-** ROCOv2 (Radiology Objects in COntext version 2): Dataset multimodal với hình ảnh y tế và khái niệm liên quan, thường có kích thước hàng chục nghìn đến hàng trăm nghìn mẫu cho nghiên cứu chẩn đoán.
-** CheXpert (từ Stanford AIMI): Dataset chẩn đoán ngực multimodal (X-quang + báo cáo văn bản) với khoảng 224.000 hình ảnh, thường được dùng làm benchmark.
-** ADNI (Alzheimer's Disease Neuroimaging Initiative): Dataset multimodal (MRI, PET, dữ liệu lâm sàng) với hàng nghìn bệnh nhân, tập trung vào chẩn đoán bệnh thoái hóa thần kinh.
+** *MedTrinity-25M*: Một dataset multimodal lớn với hơn 25 triệu hình ảnh, bao gồm 10 loại modality (như CT, MRI, X-quang) và hơn 65 bệnh lý, được sử dụng cho chẩn đoán đa dạng.
+** *ROCOv2 (Radiology Objects in COntext version 2)*: Dataset multimodal với hình ảnh y tế và khái niệm liên quan, thường có kích thước hàng chục nghìn đến hàng trăm nghìn mẫu cho nghiên cứu chẩn đoán.
+** *CheXpert (từ Stanford AIMI)*: Dataset chẩn đoán ngực multimodal (X-quang + báo cáo văn bản) với khoảng 224.000 hình ảnh, thường được dùng làm benchmark.
+** *ADNI (Alzheimer's Disease Neuroimaging Initiative)*: Dataset multimodal (MRI, PET, dữ liệu lâm sàng) với hàng nghìn bệnh nhân, tập trung vào chẩn đoán bệnh thoái hóa thần kinh.
 
 Nếu dataset của bạn tập trung vào một bệnh cụ thể (ví dụ: chẩn đoán ung thư da multimodal với hình ảnh da và dữ liệu lâm sàng), có thể bắt đầu với 5.000-10.000 mẫu cho mỗi lớp, nhưng cần mở rộng để đạt độ tin cậy cao. Luôn đảm bảo dataset đa dạng về dân số (tuổi, giới tính, chủng tộc) để tránh bias. Nếu cần, tham khảo các nguồn mở như MIMIC-CXR (hàng trăm nghìn X-quang với báo cáo) hoặc UK Biobank (500.000 bệnh nhân với dữ liệu multimodal) để bổ sung.
 
 # Kích thước dataset cho ứng dụng chẩn đoán bệnh da liễu multimodal
+
 Không có một quy mô dataset cố định cho tất cả các trường hợp, vì điều này phụ thuộc vào độ phức tạp của mô hình, số lượng classes (ở đây là 49 classes: 16 bệnh infectious và 33 non-infectious), loại dữ liệu multimodal (ví dụ: hình ảnh da lâm sàng/dermoscopy, báo cáo văn bản, dữ liệu bệnh nhân như triệu chứng hoặc lịch sử), kỹ thuật training (như transfer learning hoặc data augmentation), và yêu cầu độ chính xác (thường >90% trong y tế để tránh false positives/negatives). Tuy nhiên, dựa trên các nghiên cứu và dataset thực tế trong AI da liễu, tôi sẽ đưa ra khuyến nghị cụ thể.
+
 ## Khuyến nghị chung về quy mô
 
-* Tối thiểu để bắt đầu (prototype hoặc nghiên cứu ban đầu): Ít nhất 100-500 mẫu cho mỗi class để tránh overfitting và đảm bảo mô hình học được các đặc trưng cơ bản. Với 49 classes, điều này tương đương 4.900-24.500 mẫu tổng. Tuy nhiên, với multimodal, bạn cần thêm dữ liệu text hoặc metadata cho mỗi hình ảnh để mô hình tích hợp tốt, và nên cân bằng giữa infectious/non-infectious để tránh bias.
-* Cho hiệu suất tốt (validation và testing): 1.000-5.000 mẫu per class, tức 49.000-245.000 mẫu tổng. Điều này giúp mô hình tổng quát hóa tốt hơn, đặc biệt với deep learning như CNN kết hợp LLM (ví dụ: Vision-Language Models). Sử dụng data augmentation (xoay, zoom hình ảnh) hoặc synthetic data có thể giảm nhu cầu một chút.
-* Cho ứng dụng thực tế (deployment): Hàng trăm nghìn đến hàng triệu mẫu để đạt độ tin cậy cao, đặc biệt với multimodal foundation models. Các nghiên cứu cho thấy quy mô lớn giúp cải thiện scalability và hiệu suất, nhưng cần đa dạng về dân số (tuổi, giới tính, màu da - ví dụ: Fitzpatrick scale) để giảm bias.
+* *Tối thiểu để bắt đầu (prototype hoặc nghiên cứu ban đầu)*: Ít nhất 100-500 mẫu cho mỗi class để tránh overfitting và đảm bảo mô hình học được các đặc trưng cơ bản. Với 49 classes, điều này tương đương 4.900-24.500 mẫu tổng. Tuy nhiên, với multimodal, bạn cần thêm dữ liệu text hoặc metadata cho mỗi hình ảnh để mô hình tích hợp tốt, và nên cân bằng giữa infectious/non-infectious để tránh bias.
+* *Cho hiệu suất tốt (validation và testing)*: 1.000-5.000 mẫu per class, tức 49.000-245.000 mẫu tổng. Điều này giúp mô hình tổng quát hóa tốt hơn, đặc biệt với deep learning như CNN kết hợp LLM (ví dụ: Vision-Language Models). Sử dụng data augmentation (xoay, zoom hình ảnh) hoặc synthetic data có thể giảm nhu cầu một chút.
+* *Cho ứng dụng thực tế (deployment)*: Hàng trăm nghìn đến hàng triệu mẫu để đạt độ tin cậy cao, đặc biệt với multimodal foundation models. Các nghiên cứu cho thấy quy mô lớn giúp cải thiện scalability và hiệu suất, nhưng cần đa dạng về dân số (tuổi, giới tính, màu da - ví dụ: Fitzpatrick scale) để giảm bias.
 
-Lý do cho quy mô lớn hơn ở da liễu: Bệnh da thường có biến thiên cao (ánh sáng, góc chụp, loại da), và multimodal giúp kết hợp hình ảnh với text (mô tả triệu chứng) để tăng accuracy, nhưng đòi hỏi dữ liệu phong phú.
+*Lý do cho quy mô lớn hơn ở da liễu*: Bệnh da thường có biến thiên cao (ánh sáng, góc chụp, loại da), và multimodal giúp kết hợp hình ảnh với text (mô tả triệu chứng) để tăng accuracy, nhưng đòi hỏi dữ liệu phong phú.
 
 ## Ví dụ từ các dataset và mô hình thực tế
 
 Dưới đây là một số ví dụ nổi bật từ các nghiên cứu AI da liễu multi-class/multimodal:
 
-* PanDerm (multimodal foundation model): Dataset với hơn 2,1 triệu hình ảnh da từ 4 modalities (clinical, dermoscopic, pathology, total-body). Bao phủ hàng trăm conditions, nhưng đánh giá trên 74-128 classes. Mô hình cho thấy hiệu suất tăng theo quy mô dữ liệu (từ 0,8 đến 1,8 triệu), và hiệu quả hơn các mô hình khác với ít dữ liệu hơn nhờ self-supervised learning.
-* Derm1M (vision-language dataset): Gần 1,03 triệu cặp image-text, bao phủ hơn 390 skin conditions (hierarchical levels). Lớn gấp 257 lần dataset cũ như SkinCAP, giúp mô hình DermLIP đạt accuracy cao hơn 9,85% trong zero-shot classification. Phù hợp cho multimodal, với meta-data như lịch sử bệnh nhân.
-* HAM10000: Khoảng 10.015 hình ảnh dermoscopy cho 7 classes (chủ yếu ung thư da). Thường dùng cho multi-class classification, đạt accuracy ~80-90% với deep learning, nhưng hạn chế với ít classes hơn so với trường hợp của bạn.
-* ISIC 2019: ~25.000 hình ảnh cho 8 classes, thường kết hợp với text metadata cho multimodal.
-Các mô hình khác: Một nghiên cứu với 26 common skin conditions sử dụng dataset đại diện cho 80% trường hợp lâm sàng, nhưng không chỉ rõ kích thước chính xác; thường ở mức hàng chục nghìn cho multi-class. Một mô hình multimodal khác đạt 91% accuracy với dataset mới, nhưng tập trung vào ít classes hơn.
+* *PanDerm (multimodal foundation model)*: Dataset với hơn 2,1 triệu hình ảnh da từ 4 modalities (clinical, dermoscopic, pathology, total-body). Bao phủ hàng trăm conditions, nhưng đánh giá trên 74-128 classes. Mô hình cho thấy hiệu suất tăng theo quy mô dữ liệu (từ 0,8 đến 1,8 triệu), và hiệu quả hơn các mô hình khác với ít dữ liệu hơn nhờ self-supervised learning.
+* *Derm1M (vision-language dataset)*: Gần 1,03 triệu cặp image-text, bao phủ hơn 390 skin conditions (hierarchical levels). Lớn gấp 257 lần dataset cũ như SkinCAP, giúp mô hình DermLIP đạt accuracy cao hơn 9,85% trong zero-shot classification. Phù hợp cho multimodal, với meta-data như lịch sử bệnh nhân.
+* *HAM10000*: Khoảng 10.015 hình ảnh dermoscopy cho 7 classes (chủ yếu ung thư da). Thường dùng cho multi-class classification, đạt accuracy ~80-90% với deep learning, nhưng hạn chế với ít classes hơn so với trường hợp của bạn.
+* *ISIC 2019*: ~25.000 hình ảnh cho 8 classes, thường kết hợp với text metadata cho multimodal.
+* *Các mô hình khác*: Một nghiên cứu với 26 common skin conditions sử dụng dataset đại diện cho 80% trường hợp lâm sàng, nhưng không chỉ rõ kích thước chính xác; thường ở mức hàng chục nghìn cho multi-class. Một mô hình multimodal khác đạt 91% accuracy với dataset mới, nhưng tập trung vào ít classes hơn.
 
 Nếu dataset của bạn chủ yếu là hình ảnh + text (như mô tả bệnh), hãy nhắm đến ít nhất 50.000-100.000 mẫu ban đầu, sau đó mở rộng bằng cách kết hợp nguồn mở như DermNet (~23.000 hình ảnh, hàng trăm conditions), SD-198 (198 classes, ~6.500 hình ảnh), hoặc PAD-UFES-20 (20 classes, ~2.300 hình ảnh với metadata). Đảm bảo tuân thủ quy định y tế (anonymization dữ liệu) và validate trên tập test riêng (20-30% dataset).
 
@@ -47,19 +49,19 @@ Với mô hình dựa trên CLIP (Contrastive Language-Image Pretraining), một
 
 ## Khuyến nghị chung về quy mô
 
-* Tối thiểu cho fine-tuning (transfer learning từ CLIP pre-trained): 5.000-20.000 mẫu tổng (khoảng 100-400 mẫu per class). Điều này đủ cho prototype, đặc biệt nếu dùng data augmentation hoặc zero-shot capabilities của CLIP. Tuy nhiên, với multimodal, cần đảm bảo mỗi mẫu có cặp image-text để align tốt.
-* Cho hiệu suất tốt (full-shot learning và validation): 50.000-200.000 mẫu tổng (1.000-4.000 per class). Quy mô này giúp mô hình học các đặc trưng da liễu phức tạp, như biến thiên màu da hoặc triệu chứng infectious/non-infectious. Các nghiên cứu cho thấy performance tăng theo quy mô dữ liệu, đặc biệt khi align với CLIP.
-* Cho deployment thực tế (foundation model-like): Hàng triệu mẫu (1M+), để đạt scalability và outperforming baselines. Ví dụ, CLIP-based models trong dermatology thường dùng dataset lớn để pretrain, cải thiện zero-shot classification lên 9-10% so với mô hình nhỏ.
+* *Tối thiểu cho fine-tuning (transfer learning từ CLIP pre-trained)*: 5.000-20.000 mẫu tổng (khoảng 100-400 mẫu per class). Điều này đủ cho prototype, đặc biệt nếu dùng data augmentation hoặc zero-shot capabilities của CLIP. Tuy nhiên, với multimodal, cần đảm bảo mỗi mẫu có cặp image-text để align tốt.
+* *Cho hiệu suất tốt (full-shot learning và validation)*: 50.000-200.000 mẫu tổng (1.000-4.000 per class). Quy mô này giúp mô hình học các đặc trưng da liễu phức tạp, như biến thiên màu da hoặc triệu chứng infectious/non-infectious. Các nghiên cứu cho thấy performance tăng theo quy mô dữ liệu, đặc biệt khi align với CLIP.
+* *Cho deployment thực tế (foundation model-like)*: Hàng triệu mẫu (1M+), để đạt scalability và outperforming baselines. Ví dụ, CLIP-based models trong dermatology thường dùng dataset lớn để pretrain, cải thiện zero-shot classification lên 9-10% so với mô hình nhỏ.
 
-Lý do lớn hơn so với mô hình không multimodal: CLIP cần dữ liệu phong phú để align vision-language, đặc biệt trong da liễu với variability cao (ánh sáng, góc chụp, loại da theo Fitzpatrick scale). Sử dụng self-supervised learning (như masked modeling + CLIP alignment) có thể giảm nhu cầu labeled data, nhưng vẫn cần unlabeled data lớn.
+*Lý do lớn hơn so với mô hình không multimodal*: CLIP cần dữ liệu phong phú để align vision-language, đặc biệt trong da liễu với variability cao (ánh sáng, góc chụp, loại da theo Fitzpatrick scale). Sử dụng self-supervised learning (như masked modeling + CLIP alignment) có thể giảm nhu cầu labeled data, nhưng vẫn cần unlabeled data lớn.
 
 ## Ví dụ từ các mô hình và dataset thực tế sử dụng CLIP-based trong da liễu
 
 Dưới đây là các ví dụ nổi bật từ nghiên cứu:
 
-* Derm1M (vision-language dataset aligned with CLIP-like models): 1,03 triệu cặp image-text, bao phủ >390 skin conditions (hierarchical ontology). Dùng để pretrain DermLIP (CLIP-based), đạt accuracy cao hơn 9,85% trong zero-shot classification so với baselines. Dataset này lớn gấp 257 lần các dataset cũ, chứng tỏ quy mô lớn cần thiết cho multimodal dermatology.
-* PanDerm (multimodal foundation model với CLIP alignment): Pretrain trên >2,1 triệu hình ảnh từ 4 modalities (clinical, dermoscopic, pathology, total-body). Sử dụng CLIP-Large làm teacher model cho self-supervised learning, đánh giá trên 74 classes. Performance tăng khi dataset từ 0,8M lên 1,8M, outperforming CLIP thuần túy nhờ domain-specific data.
-* SkinGPT-4 (multimodal LLM inspired by CLIP-like architectures): Sử dụng ~53.000 hình ảnh (từ Dermnet + private data) cho training, nhưng không trực tiếp CLIP. Cho thấy với dataset nhỏ hơn, vẫn đạt hiệu suất tốt nếu fine-tune từ pre-trained models, nhưng khuyến nghị mở rộng cho diversity (ví dụ: skin tones V-VI).
+* *Derm1M (vision-language dataset aligned with CLIP-like models)*: 1,03 triệu cặp image-text, bao phủ >390 skin conditions (hierarchical ontology). Dùng để pretrain DermLIP (CLIP-based), đạt accuracy cao hơn 9,85% trong zero-shot classification so với baselines. Dataset này lớn gấp 257 lần các dataset cũ, chứng tỏ quy mô lớn cần thiết cho multimodal dermatology.
+* *PanDerm (multimodal foundation model với CLIP alignment)*: Pretrain trên >2,1 triệu hình ảnh từ 4 modalities (clinical, dermoscopic, pathology, total-body). Sử dụng CLIP-Large làm teacher model cho self-supervised learning, đánh giá trên 74 classes. Performance tăng khi dataset từ 0,8M lên 1,8M, outperforming CLIP thuần túy nhờ domain-specific data.
+* *SkinGPT-4 (multimodal LLM inspired by CLIP-like architectures)*: Sử dụng ~53.000 hình ảnh (từ Dermnet + private data) cho training, nhưng không trực tiếp CLIP. Cho thấy với dataset nhỏ hơn, vẫn đạt hiệu suất tốt nếu fine-tune từ pre-trained models, nhưng khuyến nghị mở rộng cho diversity (ví dụ: skin tones V-VI).
 
 Nếu bạn fine-tune từ CLIP open-source (như OpenAI CLIP hoặc BiomedCLIP), có thể kết hợp với dataset mở như HAM10000 (~10.000 hình ảnh, 7 classes), ISIC (~25.000, 8 classes), hoặc DermNet (~19.000, hàng trăm conditions) để bổ sung, rồi augment lên quy mô cần thiết. Đảm bảo dataset cân bằng giữa infectious/non-infectious và đa dạng demographics để giảm bias.
 
@@ -69,21 +71,21 @@ Nếu dataset của bạn bị thiên lệch nghiêm trọng, với số lượn
 
 ## 1. Vấn đề về hiệu suất mô hình (Performance Degradation)
 
-* Overfitting với lớp đa số và underfitting với lớp thiểu số: Mô hình sẽ học "quá tốt" các lớp có nhiều dữ liệu (như những lớp có 5500 ảnh), dẫn đến overfitting (học thuộc lòng dữ liệu training nhưng không tổng quát hóa). Ngược lại, với lớp chỉ có 20 ảnh, mô hình thiếu dữ liệu để học các đặc trưng, gây underfitting và accuracy thấp cho lớp đó.
-* Bias trong dự đoán: Mô hình có xu hướng dự đoán mọi thứ là lớp đa số (majority class bias), vì chi phí lỗi thấp hơn. Ví dụ: Nếu một bệnh non-infectious phổ biến có 5500 ảnh, mô hình có thể nhầm các bệnh infectious hiếm (20 ảnh) thành bệnh phổ biến, dẫn đến false negatives (bỏ sót bệnh nguy hiểm).
-Metrics bị lừa dối: Accuracy tổng thể có thể cao (ví dụ: 90%) vì mô hình đúng nhiều ở lớp đa số, nhưng precision/recall/F1-score cho lớp thiểu số rất thấp (có thể dưới 50%). Trong CLIP-based, zero-shot hoặc few-shot learning sẽ kém hiệu quả hơn cho lớp hiếm, vì alignment giữa image-text không đủ mạnh.
+* *Overfitting với lớp đa số và underfitting với lớp thiểu số*: Mô hình sẽ học "quá tốt" các lớp có nhiều dữ liệu (như những lớp có 5500 ảnh), dẫn đến overfitting (học thuộc lòng dữ liệu training nhưng không tổng quát hóa). Ngược lại, với lớp chỉ có 20 ảnh, mô hình thiếu dữ liệu để học các đặc trưng, gây underfitting và accuracy thấp cho lớp đó.
+* *Bias trong dự đoán*: Mô hình có xu hướng dự đoán mọi thứ là lớp đa số (majority class bias), vì chi phí lỗi thấp hơn. Ví dụ: Nếu một bệnh non-infectious phổ biến có 5500 ảnh, mô hình có thể nhầm các bệnh infectious hiếm (20 ảnh) thành bệnh phổ biến, dẫn đến false negatives (bỏ sót bệnh nguy hiểm).
+* *Metrics bị lừa dối*: Accuracy tổng thể có thể cao (ví dụ: 90%) vì mô hình đúng nhiều ở lớp đa số, nhưng precision/recall/F1-score cho lớp thiểu số rất thấp (có thể dưới 50%). Trong CLIP-based, zero-shot hoặc few-shot learning sẽ kém hiệu quả hơn cho lớp hiếm, vì alignment giữa image-text không đủ mạnh.
 
 ## 2. Rủi ro trong ứng dụng y tế (Medical Risks)
 
-* Lỗi chẩn đoán nghiêm trọng: Trong da liễu, nếu lớp thiểu số là bệnh nghiêm trọng (ví dụ: melanoma hiếm nhưng nguy hiểm), mô hình có thể bỏ sót, dẫn đến chậm trễ điều trị. Ngược lại, false positives từ lớp đa số có thể gây lo lắng không cần thiết cho bệnh nhân.
-* Bias về demographics: Nếu imbalance kết hợp với thiếu đa dạng (ví dụ: ít ảnh da tối màu ở lớp hiếm), mô hình sẽ bias theo chủng tộc/giới tính, vi phạm nguyên tắc công bằng (fairness) và có thể dẫn đến kiện tụng hoặc không được phê duyệt (như từ FDA).
-* Giảm độ tin cậy tổng thể: Trong multimodal (image + text), imbalance làm mô hình kém trong việc align dữ liệu, dẫn đến output không đáng tin cậy, đặc biệt ở real-world scenarios nơi dữ liệu mới có thể giống lớp hiếm.
+* *Lỗi chẩn đoán nghiêm trọng*: Trong da liễu, nếu lớp thiểu số là bệnh nghiêm trọng (ví dụ: melanoma hiếm nhưng nguy hiểm), mô hình có thể bỏ sót, dẫn đến chậm trễ điều trị. Ngược lại, false positives từ lớp đa số có thể gây lo lắng không cần thiết cho bệnh nhân.
+* *Bias về demographics*: Nếu imbalance kết hợp với thiếu đa dạng (ví dụ: ít ảnh da tối màu ở lớp hiếm), mô hình sẽ bias theo chủng tộc/giới tính, vi phạm nguyên tắc công bằng (fairness) và có thể dẫn đến kiện tụng hoặc không được phê duyệt (như từ FDA).
+* *Giảm độ tin cậy tổng thể*: Trong multimodal (image + text), imbalance làm mô hình kém trong việc align dữ liệu, dẫn đến output không đáng tin cậy, đặc biệt ở real-world scenarios nơi dữ liệu mới có thể giống lớp hiếm.
 
 ## 3. Vấn đề kỹ thuật và phát triển
 
-* Khó khăn trong training: Gradient descent bị ảnh hưởng, với loss function thiên về lớp đa số. Với CLIP-based, contrastive loss có thể không hiệu quả, đòi hỏi thêm kỹ thuật như hard negative mining.
-* Tăng chi phí: Cần thêm thời gian/compute để khắc phục (qua augmentation hoặc resampling), và dataset lớn hơn để cân bằng.
-* Tổng quát hóa kém: Mô hình kém robust với dữ liệu mới (out-of-distribution), đặc biệt trong da liễu nơi biến thiên cao (ánh sáng, góc chụp).
+* *Khó khăn trong training*: Gradient descent bị ảnh hưởng, với loss function thiên về lớp đa số. Với CLIP-based, contrastive loss có thể không hiệu quả, đòi hỏi thêm kỹ thuật như hard negative mining.
+* *Tăng chi phí*: Cần thêm thời gian/compute để khắc phục (qua augmentation hoặc resampling), và dataset lớn hơn để cân bằng.
+* *Tổng quát hóa kém*: Mô hình kém robust với dữ liệu mới (out-of-distribution), đặc biệt trong da liễu nơi biến thiên cao (ánh sáng, góc chụp).
 
 ## Ví dụ thực tế từ nghiên cứu
 
@@ -93,11 +95,11 @@ Trong các dataset da liễu như ISIC hoặc HAM10000, imbalance thường xả
 
 Để tránh các vấn đề trên, bạn có thể:
 
-* Resampling: Oversample lớp thiểu số (SMOTE cho synthetic data) hoặc undersample lớp đa số.
-* Weighting: Áp dụng class weights trong loss function (cao hơn cho lớp hiếm).
-* Data augmentation: Tạo biến thể cho lớp ít (xoay, flip, color jitter) để tăng số lượng mà không cần dữ liệu thật.
-* Advanced techniques: Sử dụng focal loss hoặc ensemble models; với CLIP, fine-tune với balanced batches.
-* Thu thập thêm dữ liệu: Tập trung vào lớp hiếm từ nguồn mở như DermNet hoặc hợp tác bệnh viện.
+* *Resampling*: Oversample lớp thiểu số (SMOTE cho synthetic data) hoặc undersample lớp đa số.
+* *Weighting*: Áp dụng class weights trong loss function (cao hơn cho lớp hiếm).
+* *Data augmentation*: Tạo biến thể cho lớp ít (xoay, flip, color jitter) để tăng số lượng mà không cần dữ liệu thật.
+* *Advanced techniques*: Sử dụng focal loss hoặc ensemble models; với CLIP, fine-tune với balanced batches.
+* *Thu thập thêm dữ liệu*: Tập trung vào lớp hiếm từ nguồn mở như DermNet hoặc hợp tác bệnh viện.
 
 ## Cách xử lý các lớp bệnh có ít dữ liệu ảnh trong dataset da liễu
 
@@ -105,10 +107,10 @@ Dựa trên phân bố bạn cung cấp (Cellulitis: 30 ảnh, Impetigo: 20 ản
 
 ### Hậu quả tiềm ẩn cho các lớp này
 
-* Cellulitis và Impetigo (infectious, ít ảnh): Mô hình có thể nhầm với các bệnh phổ biến hơn, dẫn đến false negatives – nguy hiểm vì đây là bệnh nhiễm khuẩn cần điều trị nhanh.
-* Sarampion (Measles): Bệnh hiếm nhưng lây lan cao; với 43 ảnh, mô hình khó học đặc trưng phát ban đặc trưng, dễ bias.
-* Exanthems and Drug Eruptions: Chỉ 20 ảnh, mô hình kém trong phân biệt phản ứng thuốc với phát ban khác, tăng false positives.
-* Urticaria: Với chỉ 3 ảnh, gần như không học được – mô hình có thể ignore lớp này hoàn toàn, dẫn đến recall ~0%.
+* *Cellulitis và Impetigo (infectious, ít ảnh)*: Mô hình có thể nhầm với các bệnh phổ biến hơn, dẫn đến false negatives – nguy hiểm vì đây là bệnh nhiễm khuẩn cần điều trị nhanh.
+* *Sarampion (Measles)*: Bệnh hiếm nhưng lây lan cao; với 43 ảnh, mô hình khó học đặc trưng phát ban đặc trưng, dễ bias.
+* *Exanthems and Drug Eruptions*: Chỉ 20 ảnh, mô hình kém trong phân biệt phản ứng thuốc với phát ban khác, tăng false positives.
+* *Urticaria*: Với chỉ 3 ảnh, gần như không học được – mô hình có thể ignore lớp này hoàn toàn, dẫn đến recall ~0%.
 
 Tổng thể: Với CLIP-based, alignment image-text kém cho lớp ít, giảm zero-shot performance. Bias có thể lan sang demographics nếu ảnh ít đa dạng.
 
@@ -116,30 +118,29 @@ Tổng thể: Với CLIP-based, alignment image-text kém cho lớp ít, giảm 
 
 Để cân bằng, kết hợp kỹ thuật machine learning và bổ sung dữ liệu. Bắt đầu với dataset hiện tại, mở rộng dần.
 
-
 ### Kỹ thuật resampling và augmentation (không cần dữ liệu mới):
 
-* Oversampling lớp thiểu số: Sử dụng SMOTE (Synthetic Minority Over-sampling Technique) hoặc ADASYN để tạo dữ liệu synthetic từ ảnh hiện có. Với Urticaria (3 ảnh), augmentation có thể tăng lên 100-500 mẫu bằng cách áp dụng biến đổi (xoay 0-360°, flip, điều chỉnh sáng/màu, crop, add noise). Trong PyTorch (phù hợp CLIP), dùng transforms từ torchvision.
-* Undersampling lớp đa số: Giảm ảnh lớp có 5500 xuống ~1000 để cân bằng, nhưng tránh nếu dataset tổng nhỏ.
-* Class weighting in loss: Trong training CLIP, áp weight cao hơn cho lớp ít (e.g., weight = 1 / số ảnh). Ví dụ: Urticaria weight cao gấp 1000 lần lớp đa số.
-* Data augmentation chuyên cho da liễu: Sử dụng GANs (như StyleGAN) hoặc diffusion models để tạo ảnh realistic. Công cụ mở: Albumentations library cho augmentation y tế.
-Lợi ích cho CLIP: Augmentation giúp align tốt hơn với text descriptions (e.g., "red hives on skin" cho Urticaria).
+* *Oversampling lớp thiểu số*: Sử dụng SMOTE (Synthetic Minority Over-sampling Technique) hoặc ADASYN để tạo dữ liệu synthetic từ ảnh hiện có. Với Urticaria (3 ảnh), augmentation có thể tăng lên 100-500 mẫu bằng cách áp dụng biến đổi (xoay 0-360°, flip, điều chỉnh sáng/màu, crop, add noise). Trong PyTorch (phù hợp CLIP), dùng transforms từ torchvision.
+* *Undersampling lớp đa số*: Giảm ảnh lớp có 5500 xuống ~1000 để cân bằng, nhưng tránh nếu dataset tổng nhỏ.
+* *Class weighting in loss*: Trong training CLIP, áp weight cao hơn cho lớp ít (e.g., weight = 1 / số ảnh). Ví dụ: Urticaria weight cao gấp 1000 lần lớp đa số.
+* *Data augmentation chuyên cho da liễu*: Sử dụng GANs (như StyleGAN) hoặc diffusion models để tạo ảnh realistic. Công cụ mở: Albumentations library cho augmentation y tế.
+*Lợi ích cho CLIP*: Augmentation giúp align tốt hơn với text descriptions (e.g., "red hives on skin" cho Urticaria).
 
 ### Bổ sung dữ liệu từ nguồn mở (open datasets và repositories):
 
 Dựa trên nghiên cứu, dưới đây là các nguồn miễn phí hoặc open-source có hình ảnh cho các bệnh này. Tôi ưu tiên nguồn có diversity (skin tones) để giảm bias. Lưu ý: Luôn kiểm tra license (thường non-commercial, cần attribution); anonymize nếu dùng cho multimodal.
 
-* SCIN Dataset (Skin Condition Image Network từ Google Research): Hơn 10.000 ảnh cho allergic, inflammatory, infectious conditions (bao gồm potential Impetigo, Cellulitis, Urticaria – vì focus infectious/inflammatory/allergic). Đa dạng skin tones (Fitzpatrick 3-6 cao), với labels từ dermatologists. Phù hợp bổ sung cho tất cả lớp ít của bạn, đặc biệt Urticaria và Exanthems. Access miễn phí tại GitHub: https://github.com/google-research-datasets/scin. Bắt đầu với 100-500 ảnh per bệnh bằng cách filter theo condition.
-* AOCD Dermatologic Disease Database (American Osteopathic College of Dermatology): Có photos/videos cho Cellulitis, Impetigo, Measles, Drug Eruptions, Urticaria (mỗi entry có ít nhất 1- vài ảnh). Phù hợp bổ sung nhỏ lẻ, đặc biệt Measles và Drug Eruptions. Access tại https://www.aocd.org/?page=DiseaseDatabaseHome (click term để xem). Usage: Free cho research, nhưng cần permission nếu publish.
-* University of Iowa Clinical Skin Disease Image Index: Có 1 ảnh cho Cellulitis, 2 cho Impetigo, 1 cho Exanthems, 1 cho Drug Eruptions (Fixed Drug Eruption), 2 cho Urticaria. Không có Measles. Tuy ít, nhưng chất lượng clinical cao. Usage: Observe copyrights, permission cho non-personal use.
-* SD-198 Dataset: 6.584 ảnh cho 198 conditions (có thể bao gồm các bệnh của bạn, vì broad range). Kiểm tra chi tiết để filter Impetigo, Urticaria, etc. Access: Request-based, free cho research.
-* Fitzpatrick 17K Dataset: 16.577 ảnh cho broad skin conditions (có thể bao Exanthems, Urticaria). Đa dạng skin tones. Access qua Google Dataset Search, open-access.
-* Các nguồn khác: DermNet có galleries A-Z, nhưng cần search manual cho từng bệnh (e.g., Urticaria có ảnh). Kaggle Dermnet (23 classes) có thể có Impetigo/Urticaria, nhưng không chi tiết. DDI (Diverse Dermatology Images) từ Stanford: 656 ảnh diverse, nhưng focus atopic dermatitis/psoriasis, không rõ cho bệnh của bạn.
+* *SCIN Dataset (Skin Condition Image Network từ Google Research)*: Hơn 10.000 ảnh cho allergic, inflammatory, infectious conditions (bao gồm potential Impetigo, Cellulitis, Urticaria – vì focus infectious/inflammatory/allergic). Đa dạng skin tones (Fitzpatrick 3-6 cao), với labels từ dermatologists. Phù hợp bổ sung cho tất cả lớp ít của bạn, đặc biệt Urticaria và Exanthems. Access miễn phí tại GitHub: https://github.com/google-research-datasets/scin. Bắt đầu với 100-500 ảnh per bệnh bằng cách filter theo condition.
+* *AOCD Dermatologic Disease Database (American Osteopathic College of Dermatology)*: Có photos/videos cho Cellulitis, Impetigo, Measles, Drug Eruptions, Urticaria (mỗi entry có ít nhất 1- vài ảnh). Phù hợp bổ sung nhỏ lẻ, đặc biệt Measles và Drug Eruptions. Access tại https://www.aocd.org/?page=DiseaseDatabaseHome (click term để xem). Usage: Free cho research, nhưng cần permission nếu publish.
+* *University of Iowa Clinical Skin Disease Image Index*: Có 1 ảnh cho Cellulitis, 2 cho Impetigo, 1 cho Exanthems, 1 cho Drug Eruptions (Fixed Drug Eruption), 2 cho Urticaria. Không có Measles. Tuy ít, nhưng chất lượng clinical cao. Usage: Observe copyrights, permission cho non-personal use.
+* *SD-198 Dataset*: 6.584 ảnh cho 198 conditions (có thể bao gồm các bệnh của bạn, vì broad range). Kiểm tra chi tiết để filter Impetigo, Urticaria, etc. Access: Request-based, free cho research.
+* *Fitzpatrick 17K Dataset*: 16.577 ảnh cho broad skin conditions (có thể bao Exanthems, Urticaria). Đa dạng skin tones. Access qua Google Dataset Search, open-access.
+* *Các nguồn khác*: DermNet có galleries A-Z, nhưng cần search manual cho từng bệnh (e.g., Urticaria có ảnh). Kaggle Dermnet (23 classes) có thể có Impetigo/Urticaria, nhưng không chi tiết. DDI (Diverse Dermatology Images) từ Stanford: 656 ảnh diverse, nhưng focus atopic dermatitis/psoriasis, không rõ cho bệnh của bạn.
 
 ## Các bước thực hiện cho mô hình CLIP-based:
 
-* Bước 1: Augment dataset hiện tại để tăng lớp ít lên ít nhất 100-200 ảnh/class.
-* Bước 2: Tải về từ SCIN/AOCD để bổ sung, kết hợp multimodal bằng cách thêm text descriptions (e.g., từ Wikipedia hoặc clinical notes).
-* Bước 3: Fine-tune CLIP với balanced sampler (e.g., WeightedRandomSampler in PyTorch).
-* Bước 4: Validate với metrics như macro F1-score để đảm bảo lớp ít không bị bỏ qua.
-* Mẹo: Nếu dataset vẫn nhỏ, dùng pre-trained BiomedCLIP (chuyên y tế) để transfer learning, giảm nhu cầu dữ liệu.
+* *Bước 1*: Augment dataset hiện tại để tăng lớp ít lên ít nhất 100-200 ảnh/class.
+* *Bước 2*: Tải về từ SCIN/AOCD để bổ sung, kết hợp multimodal bằng cách thêm text descriptions (e.g., từ Wikipedia hoặc clinical notes).
+* *Bước 3*: Fine-tune CLIP với balanced sampler (e.g., WeightedRandomSampler in PyTorch).
+* *Bước 4*: Validate với metrics như macro F1-score để đảm bảo lớp ít không bị bỏ qua.
+* *Mẹo*: Nếu dataset vẫn nhỏ, dùng pre-trained BiomedCLIP (chuyên y tế) để transfer learning, giảm nhu cầu dữ liệu.
